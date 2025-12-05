@@ -1,0 +1,423 @@
+/* ----------------------------------------
+   🎨 PALETA DE COLORES
+---------------------------------------- */
+:root {
+    --azul: #4ba3ff;
+    --azul-oscuro: #1b66c9;
+    --amarillo: #ffe37b;
+    --amarillo-claro: #fff2b8;
+    --blanco: #ffffff;
+    --fondo: #f0f7ff;
+}
+
+/* Fondo general */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    margin: 0;
+    text-align: center;
+}
+
+/* ----------------------------------------
+   🎀 ENCABEZADO Y BOTONES
+---------------------------------------- */
+header {
+    background: var(--azul);
+    padding: 15px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav button {
+    padding: 12px 22px;
+    margin: 5px;
+    font-size: 18px;
+    background: var(--amarillo);
+    border: 3px solid var(--azul-oscuro);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s ease-in-out;
+}
+
+nav button:hover {
+    background: var(--amarillo-claro);
+    transform: scale(1.12);
+    box-shadow: 0px 4px 12px #0003;
+}
+
+/* ----------------------------------------
+   📚 SECCIONES
+---------------------------------------- */
+.seccion {
+    padding: 20px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* ----------------------------------------
+   🔤 VOCAL – TARJETAS GRANDES
+---------------------------------------- */
+.contenedor-vocales {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.vocal {
+    font-size: 90px;
+    padding: 35px 50px;
+    cursor: pointer;
+    background: var(--amarillo);
+    border-radius: 20px;
+    border: 4px solid var(--azul);
+    box-shadow: 0px 6px 15px #0002;
+    transition: 0.25s ease;
+}
+
+/* Animación hover */
+.vocal:hover {
+    transform: scale(1.12);
+}
+
+/* Presionar efecto */
+.vocal:active {
+    transform: scale(0.9) rotate(-4deg);
+    background: var(--amarillo-claro);
+}
+
+/* ----------------------------------------
+   🍎 TARJETAS DE FRUTAS – DISEÑO MEJORADO
+---------------------------------------- */
+
+.tarjeta {
+    background: var(--amarillo);
+    padding: 15px;
+    border-radius: 18px;
+    border: 4px solid var(--azul);
+    width: 180px;
+    height: 200px;
+    box-shadow: 0 5px 12px #0003;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.25s ease;
+}
+
+/* Animación */
+.tarjeta:hover {
+    transform: scale(1.1) rotate(-2deg);
+    border-color: var(--azul-oscuro);
+    box-shadow: 0 10px 18px #0004;
+}
+
+/* Imágenes del mismo tamaño */
+.tarjeta img {
+    width: 150px;
+    height: 110px;
+    object-fit: contain;
+    user-select: none;
+    cursor: pointer;
+}
+
+
+/* Botón debajo bonito */
+.tarjeta button {
+    margin-top: 8px;
+    font-size: 17px;
+    padding: 6px 14px;
+    background: white;
+    border-radius: 8px;
+    border: 2px solid var(--azul);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.tarjeta button:hover {
+    background: var(--amarillo-claro);
+    transform: scale(1.1);
+}
+
+/* 📌 Contenedor de 2 filas por 4 columnas */
+.contenedor-frutas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+
+
+/* ----------------------------------------
+   🎮 JUEGO DE UNIR FRUTA
+---------------------------------------- */
+/* ==========================================
+   🎮 CENTRAR EL JUEGO DE UNIR FRUTA
+========================================== */
+#juego-frutas {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centra todo horizontalmente */
+    padding: 20px;
+}
+
+#game-container {
+    display: flex;
+    justify-content: center; /* centra columnas horizontalmente */
+    align-items: flex-start;
+    gap: 50px;
+    padding: 20px;
+    max-width: 900px; /* ancho máximo para que no se estire demasiado */
+    margin: auto;     /* centra el contenedor en la pantalla */
+    flex-wrap: wrap;  /* para que se adapte en pantallas pequeñas */
+}
+
+.columna {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centra los items dentro de cada columna */
+    gap: 25px;
+    transition: transform 0.3s ease;
+}
+
+#lineas {
+    display: none;
+}
+
+.seccion.oculto {
+    display: none;
+}
+
+
+.item-fruta, .sombra-fruta {
+    background: #fff;
+    padding: 15px;
+    border-radius: 16px;
+    width: 140px;
+    cursor: pointer;
+    border: 3px solid #3498db;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    user-select: none;
+}
+
+.item-fruta:hover, .sombra-fruta:hover {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.item-fruta.seleccionado, .sombra-fruta.seleccionado {
+    background: #ffe0ff;
+    transform: scale(1.2) rotate(5deg);
+}
+
+.item-fruta.acertado, .sombra-fruta.acertado {
+    background: #c7ffcf;
+    transform: scale(1.2) rotate(0deg);
+    border-color: #2ecc71;
+}
+
+/* Confeti animado */
+.confeti {
+    position: fixed;
+    font-size: 24px;
+    animation-name: caerConfeti;
+    animation-timing-function: ease-in;
+    z-index: 9999;
+}
+
+@keyframes caerConfeti {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+
+/* ----------------------------------------
+   🎉 CONFETI (queda igual)
+---------------------------------------- */
+.confeti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-size: 35px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: caer 1.8s linear forwards;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.comentario-formulario {
+    background: #fff7c4;
+    padding: 20px;
+    width: 70%;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #d6d6d6;
+}
+
+.comentario-formulario textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ffd84d;
+    font-size: 16px;
+}
+
+.comentario-formulario button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #4db8ff;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.comentario-formulario button:hover {
+    transform: scale(1.05);
+    background: #1a9be6;
+}
+
+.comentario-box {
+    background: #e8f3ff;
+    width: 70%;
+    margin: 15px auto;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 0 8px #ccc;
+    font-size: 18px;
+}
+
+
+
+/* =========================================
+   🔹 Diseño responsive
+========================================= */
+
+/* Ajustes generales para móviles */
+@media (max-width: 768px) {
+
+    /* Contenedor de juego de frutas: columnas se apilan */
+    #game-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 10px;
+    }
+
+    /* Columnas del juego se centran y ocupan casi todo el ancho */
+    .columna {
+        width: 90%;
+    }
+
+    /* Ajuste de imágenes y tarjetas */
+    .item-fruta, .sombra-fruta {
+        width: 100px;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /* Contenedor de vocales */
+    .contenedor-vocales {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Contenedor de frutas */
+    .contenedor-frutas {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .contenedor-frutas .tarjeta {
+        width: 120px;
+        text-align: center;
+    }
+
+    /* Comentarios */
+    #comentarios-globales {
+        padding: 10px;
+    }
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@media (max-width: 480px) {
+
+    .item-fruta, .sombra-fruta {
+        width: 90px;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .contenedor-frutas .tarjeta {
+        width: 100px;
+    }
+
+    nav button {
+        font-size: 14px;
+        padding: 8px;
+        margin: 3px;
+    }
+}
+
+.blogs-recomendados {
+    background: #fff7c4;
+    padding: 20px;
+    width: 70%;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #d6d6d6;
+    text-align: center;
+}
+
+.blogs-recomendados h3 {
+    margin-bottom: 15px;
+    color: #4ba3ff;
+}
+
+.blog-cuadro {
+    background: #e8f3ff;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 0 8px #ccc;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.blog-cuadro a {
+    text-decoration: none;
+    color: #1b66c9;
+    font-weight: bold;
+}
+
+.blog-cuadro:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px #aaa;
+}

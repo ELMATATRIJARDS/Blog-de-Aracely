@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Aprende con la Miss Aracely</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>🍎  Miss Aracely - Frutas y Vocales</h1>
+    <nav>
+        <button onclick="mostrar('vocales')">🔤 Vocales</button>
+        <button onclick="mostrar('frutas')">🍓 Frutas</button>
+        <button onclick="mostrar('juego-frutas')">🎮 Une la fruta</button>
+    </nav>
+</header>
+
+<!-- ============================= -->
+<!-- 🔤 SECCIÓN VOCALes -->
+<!-- ============================= -->
+<section id="vocales" class="seccion">
+    <h2>🔤 Las Vocales</h2>
+    <div class="contenedor-vocales">
+        <div class="tarjeta vocal" onclick="playSound('a')">A</div>
+        <div class="tarjeta vocal" onclick="playSound('e')">E</div>
+        <div class="tarjeta vocal" onclick="playSound('i')">I</div>
+        <div class="tarjeta vocal" onclick="playSound('o')">O</div>
+        <div class="tarjeta vocal" onclick="playSound('u')">U</div>
+    </div>
+
+    <audio id="a" src="sonidos/a.mp3"></audio>
+    <audio id="e" src="sonidos/e.mp3"></audio>
+    <audio id="i" src="sonidos/i.mp3"></audio>
+    <audio id="o" src="sonidos/o.mp3"></audio>
+    <audio id="u" src="sonidos/u.mp3"></audio>
+
+    <!-- ============================= -->
+    <!-- 🌐 BLOGS RECOMENDADOS DENTRO DE VOCAL -->
+    <!-- ============================= -->
+    <div class="blogs-recomendados">
+        <h3>🌟 Blogs recomendados</h3>
+        <div class="blog-cuadro">
+            <a href="http://recursostic.es/buenaspracticas20/web/fr/infantil/1127-los-peques-de-mi-cole2" target="_blank">Los Peques de mi Cole</a>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ============================= -->
+<!-- 🍓 SECCIÓN FRUTAS (8 FRUTAS) -->
+<!-- ============================= -->
+<section id="frutas" class="seccion oculto">
+    <h2>🍓 Aprende las frutas</h2>
+
+    <div class="contenedor-frutas">
+
+        <div class="tarjeta">
+            <img src="img/manzana.jpg" onclick="playSound('manzana')">
+            <button onclick="playSound('manzana')">Manzana</button>
+            <audio id="manzana" src="sonidos/manzana.mp3"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/platano.jpg" onclick="playSound('platano')">
+            <button onclick="playSound('platano')">Plátano</button>
+            <audio id="platano" src="sonidos/platano.mp3"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/fresa.jpg" onclick="playSound('fresa')">
+            <button onclick="playSound('fresa')">Fresa</button>
+            <audio id="fresa" src="sonidos/fresa.m4a"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/uva.jpg" onclick="playSound('uva')">
+            <button onclick="playSound('uva')">Uva</button>
+            <audio id="uva" src="sonidos/uva.mp3"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/pera.jpg" onclick="playSound('pera')">
+            <button onclick="playSound('pera')">Pera</button>
+            <audio id="pera" src="sonidos/pera.mp3"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/sandia.jpg" onclick="playSound('sandia')">
+            <button onclick="playSound('sandia')">Sandía</button>
+            <audio id="sandia" src="sonidos/sandia.mp3"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/naranja.jpg" onclick="playSound('naranja')">
+            <button onclick="playSound('naranja')">Naranja</button>
+            <audio id="naranja" src="sonidos/naranja.mp3"></audio>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img/piña.jpg" onclick="playSound('pina')">
+            <button onclick="playSound('pina')">Piña</button>
+            <audio id="pina" src="sonidos/pina.mp3"></audio>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================= -->
+<!-- 🎮 SECCIÓN JUEGO FRUTAS -->
+<!-- ============================= -->
+<section id="juego-frutas" class="seccion oculto">
+    <div id="game-container">
+        <div class="columna" id="col-izq-frutas"></div>
+        <div class="columna" id="col-der-frutas"></div>
+    </div>
+</section>
+
+
+
+<!-- ================================================== -->
+<!-- ⭐ COMENTARIOS (VISIBLES SIEMPRE EN TODAS PÁGINAS) -->
+<!-- ================================================== -->
+<div id="comentarios-globales">
+    <h2>⭐ Comentarios y Calificaciones</h2>
+
+    <div class="comentario-formulario">
+        <textarea id="coment-text" placeholder="Escribe tu comentario..."></textarea>
+        <br>
+        <label>Calificación:</label>
+        <select id="coment-stars">
+            <option value="0">0 ⭐</option>
+            <option value="1">1 ⭐</option>
+            <option value="2">2 ⭐</option>
+            <option value="3">3 ⭐</option>
+            <option value="4">4 ⭐</option>
+            <option value="5">5 ⭐</option>
+        </select>
+        <button onclick="guardarComentario()">Enviar</button>
+    </div>
+
+    <div id="lista-comentarios"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
